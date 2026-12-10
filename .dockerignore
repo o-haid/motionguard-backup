@@ -1,0 +1,17 @@
+node_modules
+data
+dist
+.git
+.codex
+.agents
+.viewer_packages
+.venv
+dataset_viewer
+tmp
+.env*
+*.pem
+*.key
+*.pdf
+docs
+**/__pycache__
+*.log

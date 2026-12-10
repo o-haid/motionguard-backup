@@ -1,0 +1,75 @@
+name: Test and deploy MotionGuard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Build the production image and verify Ukrainian speech
+        run: |
+          docker build --target runtime -t motionguard-ci .
+          docker run --rm --entrypoint node motionguard-ci --input-type=module -e '
+            import { ukrainianSpeech } from "./server/ukrainian-speech.js";
+            const wave = await ukrainianSpeech("Рухайтеся плавно.");
+            if (wave.length < 1000) throw new Error("Missing Ukrainian speech");
+          '
+      - run: python -m pip install numpy==1.26.4 opencv-python-headless==4.11.0.86
+      - run: npm test
+      - run: python server/test_camera_geometry.py
+      - run: python server/test_human_calibration.py
+      - run: docker compose config --quiet
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.OCI_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: motionguard-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Deploy the tested revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OCI_HOST: ${{ secrets.OCI_HOST }}
+          OCI_USER: ${{ secrets.OCI_USER }}
+          OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+          OCI_KNOWN_HOSTS: ${{ secrets.OCI_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping this deployment."
+            exit 0
+          fi
+          [[ "$OCI_HOST" =~ ^[A-Za-z0-9.-]+$ && "$OCI_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "$OCI_SSH_KEY" > "$dir/key"
+          printf '%s\n' "$OCI_KNOWN_HOSTS" > "$dir/known_hosts"
+          git archive --format=tar.gz "$GITHUB_SHA" -- server web deploy package.json package-lock.json vite.config.js Dockerfile .dockerignore compose.yaml compose.oracle.yaml |
+            ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes \
+              -o "UserKnownHostsFile=$dir/known_hosts" -i "$dir/key" "$OCI_USER@$OCI_HOST" \
+              "bash \$HOME/motionguard/shared/release.sh $GITHUB_SHA"

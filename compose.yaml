@@ -1,0 +1,107 @@
+name: motionguard
+x-node: &node
+  image: motionguard-node:${MG_RELEASE:-local}
+  build: .
+  init: true
+  restart: unless-stopped
+  depends_on:
+    analysis:
+      condition: service_healthy
+x-network: &network
+  MG_INTERNAL_TOKEN: ${MG_INTERNAL_TOKEN:-local-only-motionguard-service-key}
+  ACCOUNTS_URL: http://accounts:3001
+  EXERCISES_URL: http://exercises:3011
+  SESSIONS_URL: http://sessions:3012
+  CAMERAS_URL: http://cameras:3013
+  ANALYSIS_URL: https://analysis:3014
+  NODE_EXTRA_CA_CERTS: /app/analysis-trust/analysis.pem
+x-storage: &storage
+  OCI_BUCKET: ${OCI_BUCKET:-}
+  OCI_REGION: ${OCI_REGION:-}
+  OCI_S3_ENDPOINT: ${OCI_S3_ENDPOINT:-}
+  OCI_ACCESS_KEY_ID: ${OCI_ACCESS_KEY_ID:-}
+  OCI_SECRET_ACCESS_KEY: ${OCI_SECRET_ACCESS_KEY:-}
+  MG_REQUIRE_CLOUD: ${MG_REQUIRE_CLOUD:-false}
+services:
+  accounts:
+    <<: *node
+    ports: ["127.0.0.1:3000:3001"]
+    environment:
+      <<: *network
+      PORT: 3001
+      DATABASE_PATH: /app/data/cura.sqlite
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      LOCAL_MAILBOX: ${LOCAL_MAILBOX:-true}
+      MG_PROXY: ${MG_PROXY:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      AZURE_SPEECH_KEY: ${AZURE_SPEECH_KEY:-}
+      AZURE_SPEECH_REGION: ${AZURE_SPEECH_REGION:-}
+      AZURE_SPEECH_VOICE: ${AZURE_SPEECH_VOICE:-uk-UA-PolinaNeural}
+    volumes: [cura_data:/app/data, analysis_trust:/app/analysis-trust:ro]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+  exercises:
+    <<: *node
+    command: ["node", "server/exercise-service.js"]
+    environment:
+      <<: [*network, *storage]
+      PORT: 3011
+      MG_DATA_DIR: /app/data
+    volumes: [exercises_data:/app/data, analysis_trust:/app/analysis-trust:ro]
+  sessions:
+    <<: *node
+    command: ["node", "server/session-service.js"]
+    environment:
+      <<: [*network, *storage]
+      PORT: 3012
+      MG_DATA_DIR: /app/data
+    volumes: [sessions_data:/app/data, analysis_trust:/app/analysis-trust:ro]
+  cameras:
+    <<: *node
+    command: ["node", "server/camera-service.js"]
+    environment:
+      <<: *network
+      PORT: 3013
+      MG_DATA_DIR: /app/data
+      MG_PHONE_HOST: 0.0.0.0
+    ports: ["127.0.0.1:3002:3002"]
+    volumes: [cameras_data:/app/data, analysis_trust:/app/analysis-trust:ro]
+  analysis:
+    image: motionguard-analysis:${MG_RELEASE:-local}
+    build:
+      context: .
+      dockerfile: deploy/analysis.Dockerfile
+    environment:
+      <<: *network
+      HOST: 0.0.0.0
+      PORT: 3014
+      MG_DATA_DIR: /app/data
+      MG_ANALYSIS_TLS_CERT: /app/analysis-trust/analysis.pem
+      MG_ANALYSIS_TLS_KEY: /app/data/analysis.key
+    volumes: [analysis_data:/app/data, analysis_trust:/app/analysis-trust, model_cache:/home/motionguard/.cache]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl, urllib.request; urllib.request.urlopen('https://127.0.0.1:3014/health', context=ssl.create_default_context(cafile='/app/analysis-trust/analysis.pem'), timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    init: true
+    restart: unless-stopped
+volumes:
+  cura_data:
+    name: ${MG_ACCOUNTS_VOLUME:-code_cura_cura_data}
+  exercises_data:
+  sessions_data:
+  cameras_data:
+  analysis_data:
+  analysis_trust:
+  model_cache:

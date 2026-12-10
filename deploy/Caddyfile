@@ -1,0 +1,4 @@
+{$MG_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy accounts:3001
+}

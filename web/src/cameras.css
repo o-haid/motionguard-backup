@@ -1,0 +1,33 @@
+.camera-studio{max-width:1280px;margin:auto;padding:36px 28px 70px;color:#3d2d2b}.camera-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}.camera-heading h1{font-size:38px;margin:15px 0 10px}.camera-heading p,.camera-card p,.phone-camera p{line-height:1.65;color:#795b54}.camera-heading a{color:#694a47}.camera-tag{border:1px solid #ac9387;border-radius:24px;padding:9px 16px;white-space:nowrap}.camera-tabs{display:flex;gap:8px;margin:24px 0}.camera-studio button,.phone-camera button{cursor:pointer;border:1px solid #c4dddd;border-radius:9px;padding:11px 17px;background:#fff;color:#694a47;font:inherit}.camera-tabs .selected,.camera-studio button:hover{background:#694a47;color:#fff}.camera-studio button:disabled{opacity:.45;cursor:default}.camera-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.camera-card{background:#fff;border:1px solid #e7d8c8;border-radius:16px;padding:24px;margin-bottom:20px;min-width:0}.camera-card h2{font-size:21px;margin:0 0 16px}.camera-card h2 span{font-size:13px;color:#795b54;margin-left:12px}.camera-card video,.camera-feed,.camera-placeholder{width:100%;height:300px;object-fit:contain;background:#3d2d2b;border-radius:10px;margin-bottom:15px}.camera-card video[hidden]{display:none}.camera-placeholder{display:flex;justify-content:center;align-items:center;padding:25px;color:#c4dddd;text-align:center}.camera-actions{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-top:14px}.camera-studio input,.camera-studio select{display:block;max-width:100%;border:1px solid #c4dddd;border-radius:7px;padding:10px;background:white;color:#3d2d2b;font:inherit}.camera-studio label{display:block;font-size:14px;line-height:1.8}.camera-file small{display:block;overflow-wrap:anywhere}.camera-pairing{display:grid;grid-template-columns:1fr 230px;gap:24px;align-items:center}.camera-pairing input{width:100%}.camera-pairing code{display:block;overflow-wrap:anywhere;padding:12px;background:#fff9f0}.camera-pairing img{width:220px}.camera-pairing a{display:block;color:#694a47}.camera-error,.camera-notice{padding:14px 18px;border-radius:9px;margin-bottom:16px;background:#f9e8e3;color:#893b2b;overflow-wrap:anywhere}.camera-notice{background:#f6ecdf;color:#694a47}.spine-scene{height:470px;border-radius:12px;overflow:hidden;background:#3d2d2b}.camera-caption{font-size:13px}.camera-snapshots canvas{width:100%;border-radius:8px}.phone-camera{max-width:600px;margin:auto;padding:30px 22px;min-height:100vh}.phone-camera h1{margin:30px 0 15px}.phone-camera video{display:block;width:100%;max-height:60vh;background:#3d2d2b;border-radius:14px}.camera-brand{font-size:23px;font-weight:700;color:#694a47}.camera-file input{font-size:13px}.camera-studio :focus-visible,.phone-camera :focus-visible{outline:3px solid #b98a4b;outline-offset:3px}@media(max-width:760px){.camera-studio{padding:24px 14px}.camera-grid,.camera-pairing{grid-template-columns:1fr}.camera-heading{align-items:flex-start;flex-direction:column}.camera-heading h1{font-size:30px}.camera-card{padding:18px}.camera-card video,.camera-feed,.camera-placeholder{height:250px}.spine-scene{height:370px}.camera-actions button{flex-grow:1}}
+
+.camera-setup-intro{background:#fff9f0}.camera-step{font-size:12px;letter-spacing:.1em;color:#795b54}.camera-step-number{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 10px 0 0!important;border-radius:50%;background:#f6ecdf;color:#694a47!important;font-size:16px!important}.camera-profile-grid{margin-top:24px}.camera-profile-grid>div{padding:16px;border:1px solid #e7d8c8;border-radius:10px}.camera-setup details{margin-top:20px}.camera-studio summary{cursor:pointer;font-weight:600;line-height:1.6}.camera-studio details>section{margin-top:20px}.camera-studio .camera-checkbox{display:flex;align-items:flex-start;gap:10px;margin-top:18px}.camera-studio .camera-checkbox input{width:18px;height:18px;flex:none;margin-top:4px}.camera-check{padding:18px;margin-top:18px;border-radius:10px;background:#fff3df;border:1px solid #e1c797}.camera-check.passed{background:#fff9f0;border-color:#c4dddd}.camera-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:16px 0 0}.camera-metrics dt{font-size:13px;color:#795b54}.camera-metrics dd{margin:6px 0 0;font-size:21px;font-weight:600}.camera-tabs{flex-wrap:wrap}.camera-setup code{overflow-wrap:anywhere}.camera-setup-intro h2{margin-top:12px}@media(max-width:760px){.camera-metrics{grid-template-columns:1fr 1fr}.camera-profile-grid{gap:12px}.camera-tabs button{flex:1}}
+
+.phone-preview {
+  position: relative;
+  height: min(56dvh, 115vw);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #3d2d2b;
+}
+.phone-camera .phone-preview video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+.phone-device {
+  display: grid;
+  gap: 6px;
+  margin-block: 12px;
+}
+.phone-device select {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #dfcdbd;
+  border-radius: 8px;
+  padding: 8px;
+}

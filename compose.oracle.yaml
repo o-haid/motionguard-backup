@@ -1,0 +1,35 @@
+services:
+  accounts:
+    environment:
+      MG_INTERNAL_TOKEN: ${MG_INTERNAL_TOKEN:?set MG_INTERNAL_TOKEN}
+      COOKIE_SECURE: "true"
+      APP_ORIGIN: https://${MG_DOMAIN:?set MG_DOMAIN}
+      LOCAL_MAILBOX: "false"
+      MG_PROXY: "true"
+      SMTP_HOST: ${SMTP_HOST:?set SMTP_HOST}
+      SMTP_FROM: ${SMTP_FROM:?set SMTP_FROM}
+  exercises:
+    environment:
+      MG_REQUIRE_CLOUD: "true"
+  sessions:
+    environment:
+      MG_REQUIRE_CLOUD: "true"
+  cameras:
+    environment:
+      MG_PHONE_SERVER: "false"
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80","443:443","443:443/udp"]
+    environment:
+      MG_DOMAIN: ${MG_DOMAIN:?set MG_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      accounts:
+        condition: service_healthy
+volumes:
+  caddy_data:
+  caddy_config:

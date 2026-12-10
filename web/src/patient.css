@@ -1,0 +1,187 @@
+.patient-space {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 4% 13%, #fff9f2 0, transparent 60%), #f6ecdf;
+  color: #382921;
+}
+.patient-frame { width: min(1160px, calc(100% - 56px)); margin-inline: auto; }
+.patient-header { min-height: 90px; border-bottom: 1px solid #d9c5b3; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.patient-header nav { display: flex; gap: clamp(16px, 4vw, 46px); align-items: center; font-size: 14px; color: #6e554c; }
+.patient-header nav a { padding: 8px 0; border-bottom: 1px solid transparent; }
+.patient-header nav a:hover, .patient-header nav a.active { color: #4e3431; border-color: #8d615b; }
+.patient-settings-flower { display: block; position: relative; isolation: isolate; width: 63px; height: 63px; flex: none; border-radius: 50%; }
+.patient-flower-head {
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+  background: url('/images/echinacea-bloom.webp') center / contain no-repeat;
+}
+.patient-gear { position: absolute; display: grid; place-items: center; width: 25px; height: 25px; bottom: 2px; right: 1px; border-radius: 50%; color: #64403e; background: #fff8ef; border: 1px solid #cbb0a0; }
+.patient-vine { position: absolute; z-index: -1; inset: -5px; border: 1px solid #5f7655; border-top-color: transparent; border-radius: 49% 64% 52% 60%; opacity: 0; transform: scale(.77) rotate(-35deg); transition: opacity .25s, transform .45s; }
+.patient-settings-flower:is(:hover,:focus-visible,[aria-current=page]) .patient-vine { opacity: 1; transform: scale(1) rotate(-12deg); }
+.patient-vine i { position: absolute; width: 13px; height: 7px; border-radius: 1px 90% 0 90%; background: #637b57; }
+.patient-vine i:nth-child(1) { top: 15%; left: 6%; transform: rotate(15deg); }
+.patient-vine i:nth-child(2) { top: 46%; left: -8%; transform: rotate(50deg); }
+.patient-vine i:nth-child(3) { bottom: 0; right: 11%; transform: rotate(-30deg); }
+.patient-vine i:nth-child(4) { top: 32%; right: -8%; transform: rotate(-60deg); }
+.patient-main { padding: 22px 0 42px; }
+.patient-intro { min-height: 158px; position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; padding: 20px 0; }
+.patient-intro h1 { font: 600 clamp(40px, 6vw, 74px)/.98 var(--font-display); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.patient-intro p { margin: 10px 0; color: #75554d; }
+.patient-intro .patient-today { font-size: 13px; }
+.patient-today::first-letter, .patient-calendar .calendar-head strong::first-letter { text-transform: uppercase; }
+.patient-calendar-lace, .patient-complexes-lace { z-index: -1; height: auto; }
+.patient-intro .patient-intro-flower { position: absolute; z-index: -1; width: 140px; height: auto; right: 11%; bottom: 3px; opacity: .8; transform: rotate(14deg); }
+.patient-schedule, .patient-summary, .patient-settings-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; align-items: stretch; }
+.patient-summary { margin-top: 22px; }
+.patient-calendar, .patient-day { min-width: 0; border: 1px solid #decdba; border-radius: 22px; }
+.patient-calendar { position: relative; isolation: isolate; overflow: hidden; background: #e9cfbd; padding: clamp(15px, 4vw, 38px); }
+.patient-calendar .patient-calendar-lace { width: max(103%, 486px); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(11deg); opacity: .42; }
+.patient-calendar-sheet, .patient-day { padding: clamp(19px, 3vw, 32px); }
+.patient-calendar-sheet { border: 1px solid #ddc5b5; background: #fff9f2f5; border-radius: 14px; box-shadow: 0 5px 26px #683f2917; }
+.patient-space .patient-calendar-sheet { min-height: 330px; }
+.patient-day { background: #fffbf3; }
+.patient-complexes, .patient-doctor { position: relative; isolation: isolate; overflow: hidden; }
+.patient-complexes .patient-complexes-lace { width: min(72%, 324px); right: 13%; bottom: 4%; opacity: .19; transform: rotate(10deg); }
+.patient-corner {
+  position: absolute;
+  inset: auto 0 0 auto;
+  z-index: -1;
+  width: 88px;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: #a9836e3b;
+  mask: url('/images/lace-cutout.svg') left top / 200% 200% no-repeat;
+}
+.patient-section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #563a35; padding-bottom: 15px; }
+.patient-section-title h2 { font: 600 clamp(27px, 4vw, 38px)/1 var(--font-display); letter-spacing: -.03em; }
+.patient-day p { color: #765e53; line-height: 1.55; margin: 0 0 12px; }
+.patient-day .patient-day-label { font-size: 13px; letter-spacing: .02em; padding-bottom: 13px; border-bottom: 1px solid #ecddd0; }
+.patient-day .work-item:first-of-type { border-top: 0; }
+.patient-day .work-item h3 { font: 600 28px/1.04 var(--font-display); }
+.patient-day .work-item ol { padding-inline-start: 21px; font-size: 14px; line-height: 1.6; }
+.patient-month-button { display: grid; place-items: center; border: 1px solid #dfcbb9; background: transparent; width: 32px; height: 32px; border-radius: 50%; color: #67473f; }
+.patient-calendar .calendar-head { text-transform: none; }
+.patient-calendar .calendar-head strong { text-align: center; font-size: clamp(13px, 2vw, 16px); }
+.patient-month-button:hover, .patient-calendar .calendar-grid button:hover:not([aria-pressed=true]) { background: #f3e2d5; }
+.patient-calendar .calendar-grid button { aspect-ratio: 1.25; min-height: 30px; max-height: 44px; background: transparent; }
+.patient-calendar .calendar-grid button[aria-pressed=true] { background: #704c49; color: #fff; }
+.patient-calendar .calendar-grid button[aria-pressed=true] i { background: #ffdfad; }
+.patient-calendar-foot { display: flex; justify-content: flex-end; font-size: 12px; color: #765e53; }
+.calendar-done-leaf {
+  position: absolute; inset: 3px auto auto 3px; width: clamp(10px, 1.5vw, 15px);
+  height: auto; color: #486d3b; pointer-events: none;
+}
+.calendar-leaf-vein { fill: none; stroke: #f3f5e9; stroke-width: 1.1; stroke-linecap: round; }
+.patient-calendar .calendar-grid button[aria-pressed=true] .calendar-done-leaf { color: #d9efb6; }
+.patient-calendar .calendar-grid button[aria-pressed=true] .calendar-leaf-vein { stroke: #465933; }
+.patient-text-link, .patient-text-button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: #65443d; font-size: 13px; font-weight: 650; }
+.patient-text-link { text-decoration: underline; text-underline-offset: 4px; }
+.patient-text-link:hover, .patient-text-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.patient-text-button { background: none; border: 0; padding: 0; }
+.patient-logout { display: flex; margin-top: 18px; }
+.patient-doctor { background: #edf2e8; border-color: #d1d9c7; }
+.patient-doctor .patient-corner { inset: 0 0 auto auto; width: 102px; background: #7c886c40; mask-position: left bottom; }
+.patient-footer { border-top: 1px solid #d9c5b3; padding: 16px 0 22px; display: flex; justify-content: space-between; font-size: 12px; color: #75554d; }
+.patient-footer a { display: inline-flex; align-items: center; gap: 6px; }
+.patient-settings-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); align-items: start; }
+.patient-settings-grid .camera-inline .camera-card:last-child { margin-bottom: 0; }
+.patient-session-reference { display: grid; align-items: center; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px; }
+.camera-studio.camera-inline { padding: 16px 0 0; }
+.camera-studio .camera-single { grid-template-columns: minmax(0, 1fr); }
+.camera-studio .camera-inline-title { font-size: 21px; margin: 12px 0; }
+.camera-notice a { text-decoration: underline; text-underline-offset: 3px; }
+.auth-patient .submit-button { justify-content: center; }
+.cabinet-header-actions { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+.patient-header > nav { margin-left: auto; }
+.cabinet-header-actions, .patient-header > .brand { flex-shrink: 0; }
+.cabinet-notifications { position: relative; }
+.cabinet-bell {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid #ddc9b9; border-radius: 50%; background: #fff9f2; color: #64443d;
+}
+.cabinet-bell span {
+  position: absolute; top: -2px; right: -4px; min-width: 18px; padding: 1px 4px;
+  border-radius: 20px; font-size: 11px; line-height: 16px; color: #fff; background: #8b453c;
+}
+.cabinet-inbox {
+  position: absolute; z-index: 12; top: calc(100% + 10px); right: 0;
+  width: min(390px, calc(100vw - 32px)); max-height: min(440px, 66svh); overflow: auto;
+  background: #fffbf3; border: 1px solid #decdba; border-radius: 16px; box-shadow: 0 14px 30px #51352729; padding: 14px 16px;
+}
+.cabinet-inbox header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.cabinet-inbox h2 { font: 600 25px/1.1 var(--font-display); }
+.cabinet-inbox ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.cabinet-inbox li > a { display: grid; gap: 4px; padding: 12px 8px; border-top: 1px solid #ead9ca; font-size: 14px; }
+.cabinet-inbox li > a:hover, .cabinet-inbox li > a[data-unread=true] { background: #f8ebdd; }
+.cabinet-inbox li span, .cabinet-inbox > p { color: #765e53; }
+.cabinet-inbox > p { margin-top: 12px; font-size: 14px; }
+.cabinet-settings-title { min-height: 0; padding: 18px 0 22px; }
+.cabinet-settings-title h1 { font-size: clamp(36px, 6vw, 64px); }
+.cabinet-local-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.cabinet-local-nav a { display: grid; place-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid #decdba; border-radius: 20px; background: #fffbf3; font-size: 14px; }
+.patient-settings-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.settings-panel .field { margin-bottom: 15px; }
+.settings-panel fieldset { min-width: 0; }
+.settings-panel textarea {
+  display: block; width: 100%; padding: 12px; resize: vertical;
+  border: 1px solid #decdba; border-radius: 7px; background: #fffdf9; font: inherit;
+}
+.settings-password .work-password, .settings-password .work-panel { margin: 0; max-width: none; }
+.patient-settings-grid #account-cameras { grid-column: 1/-1; }
+.patient-settings-grid .camera-studio.camera-preferences { padding-top: 0; }
+.camera-preferences .camera-card { border: 0; border-bottom: 1px solid #e7d8c8; border-radius: 0; background: transparent; margin: 0; padding: 14px 0; }
+.camera-preferences .camera-card h2 { font: 650 17px/1.2 var(--font-body); margin: 0 0 6px; }
+.camera-preferences .camera-actions { margin: 8px 0 0; }
+.camera-preferences .camera-actions label { flex: 1; min-width: 0; }
+.camera-preferences .camera-actions select { width: 100%; min-height: 44px; }
+.camera-preferences .camera-actions button { min-height: 44px; }
+.camera-preferences > .patient-text-link { margin-top: 8px; }
+.doctor-activity { position: relative; isolation: isolate; overflow: hidden; }
+.doctor-activity-lace { z-index: -1; width: min(40%,310px); right: -50px; top: -70px; height: auto; opacity: .18; }
+.doctor-activity > .button { margin-top: 10px; }
+.patient-calendar .calendar-grid button[data-schedule=late]:not([aria-pressed=true]) { background: #f6ddd4; color: #843b33; border-color: #dcb2a7; }
+.patient-calendar .calendar-grid button[data-schedule=due]:not([aria-pressed=true]) { background: #f7e9c6; color: #604415; border-color: #e1cc97; }
+.patient-calendar .calendar-grid button[data-schedule=done]:not([aria-pressed=true]) { background: #e7eee0; color: #425838; border-color: #c8d6bf; }
+.patient-calendar .calendar-grid button[data-past=true]:not([aria-pressed=true]) {box-shadow:inset 0 0 0 30px #4a30251a}
+.patient-calendar .calendar-grid button[data-rest=true]:not([aria-pressed=true]) {background:#dce9ef;border-color:#9db9c7;color:#274b59}
+.patient-calendar .calendar-grid button[data-rest=true][aria-pressed=true] {background:#496b7d;border-color:#496b7d}
+.calendar-complex-dots {position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:3px;line-height:0}
+.patient-calendar .calendar-grid button:has(.calendar-complex-dots) {padding-bottom:9px}
+.calendar-complex-dots b {width:6px;height:6px;border-radius:50%;background:var(--category-bg,#b69a83);box-shadow:0 0 0 1px #55413a78}
+.calendar-rest-toggle {display:flex;align-items:center;gap:8px;margin-bottom:14px;color:#315465}
+.patient-day .calendar-rest-label {color:#315465}
+.patient-day .schedule-status { display: inline-block; padding: 3px 9px; margin: 6px 0; border-radius: 15px; background: #f2e7dc; font-size: 12px; }
+.patient-day .schedule-status[data-schedule=late] { color: #843b33; background: #f6ddd4; }
+.patient-day .schedule-status[data-schedule=due] { color: #604415; background: #f7e9c6; }
+.patient-day .schedule-status[data-schedule=done] { color: #425838; background: #e7eee0; }
+@media (max-width: 760px) {
+  .patient-frame { width: calc(100% - clamp(20px, 7vw, 32px)); }
+  .patient-header { min-height: 0; padding: 8px 0 0; flex-wrap: wrap; gap: 2px 8px; }
+  .patient-header nav { width: 100%; order: 3; gap: 10px; margin: 0; justify-content: space-between; }
+  .patient-header nav a { min-height: 44px; display: grid; place-items: center; padding-inline: 4px; }
+  .patient-header .brand { font-size: clamp(18px, 5vw, 25px); gap: 6px; }
+  .patient-header .brand-mark { width: 30px; height: 30px; }
+  .patient-header .brand small { display: none; }
+  .cabinet-header-actions { gap: 9px; }
+  .patient-settings-flower { width: 48px; height: 48px; }
+  .patient-gear { width: 21px; height: 21px; }
+  .cabinet-notifications { position: static; }
+  .patient-header { position: relative; }
+  .cabinet-inbox { right: 0; top: 58px; width: min(390px,100%); }
+  .patient-main { padding-top: 12px; }
+  .patient-intro { min-height: 135px; padding-right: 45px; }
+  .patient-intro.cabinet-settings-title { min-height: 0; padding-right: 0; }
+  .patient-intro .patient-intro-flower { width: 90px; right: 0; opacity: .58; }
+  .patient-calendar .patient-calendar-lace { width: max(118%, 480px); }
+  .patient-complexes .patient-complexes-lace { width: min(51%, 186px); transform: translateY(30%) rotate(9deg); opacity: .24; }
+  .patient-corner, .patient-doctor .patient-corner { width: 64px; }
+  .patient-schedule, .patient-summary, .patient-settings-grid, .patient-session-reference { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .patient-day, .patient-calendar-sheet { padding: clamp(13px,4vw,22px); }
+  .patient-calendar { padding: 12px; }
+  .patient-month-button { width: 44px; height: 44px; }
+  .patient-calendar .calendar-grid button { min-height: 34px; }
+  .settings-panel :is(input, select, textarea), .settings-password input { font-size: 16px; }
+  .camera-preferences .camera-actions label { flex: 1 0 100%; }
+  .patient-summary { margin-top: 14px; }
+  .patient-footer { padding-bottom: max(22px,env(safe-area-inset-bottom)); }
+}
